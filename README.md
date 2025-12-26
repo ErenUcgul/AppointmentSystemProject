@@ -254,6 +254,8 @@ Bekleyen randevuların onay/red ekranı
 4. Detay Modal
 Randevu detayları ve audit trail (değişiklik geçmişi)
 
+Eren Üçgül
+
 <img width="1901" height="913" alt="image" src="https://github.com/user-attachments/assets/e194deae-236d-4f63-88ca-f5f45c7d23a7" />
 
 
