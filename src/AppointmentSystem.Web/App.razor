@@ -1,0 +1,17 @@
+﻿
+
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Not found</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <MudContainer Class="mt-16">
+                <MudText Typo="Typo.h3">404 - Sayfa Bulunamadı</MudText>
+                <MudButton Href="/" Color="Color.Primary" Class="mt-4">Ana Sayfaya Dön</MudButton>
+            </MudContainer>
+        </LayoutView>
+    </NotFound>
+</Router>

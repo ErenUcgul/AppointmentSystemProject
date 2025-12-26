@@ -1,0 +1,62 @@
+@page "/"
+
+<PageTitle>Randevu Sistemi</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-8">
+    <MudText Typo="Typo.h3" GutterBottom="true">🏥 Randevu Yönetim Sistemi</MudText>
+    <MudText Typo="Typo.body1" Class="mb-8">Hoş geldiniz! Randevu oluşturmak veya mevcut randevularınızı görüntülemek için menüyü kullanın.</MudText>
+
+    <MudGrid>
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <MudText Typo="Typo.h5">📅 Randevu Oluştur</MudText>
+                    <MudText Typo="Typo.body2">Yeni randevu talebi oluşturun</MudText>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/add-appointment" FullWidth="true">
+                        Yeni Randevu
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <MudText Typo="Typo.h5">📋 Randevularım</MudText>
+                    <MudText Typo="Typo.body2">Tüm randevularınızı görüntüleyin</MudText>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Filled" Color="Color.Secondary" Href="/appointments" FullWidth="true">
+                        Listele
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+
+        <MudItem xs="12" sm="6" md="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <MudText Typo="Typo.h5">👨‍💼 Yönetici Paneli</MudText>
+                    <MudText Typo="Typo.body2">Randevu onay/red işlemleri</MudText>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Filled" Color="Color.Tertiary" Href="/admin" FullWidth="true">
+                        Admin Paneli
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Class="pa-4 mt-8" Elevation="0" Outlined="true">
+        <MudText Typo="Typo.h6" Class="mb-2">ℹ️ Sistem Bilgileri</MudText>
+        <MudText Typo="Typo.body2">
+            • 5 farklı şube mevcuttur<br/>
+            • Randevular en az bugünden başlayarak oluşturulabilir<br/>
+            • Durum akışı: Draft → Pending → Approved/Rejected<br/>
+            • Yönetici onayı bekleyen randevular Admin panelinden işlenir
+        </MudText>
+    </MudPaper>
+</MudContainer>

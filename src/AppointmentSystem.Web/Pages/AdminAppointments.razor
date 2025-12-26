@@ -1,0 +1,173 @@
+@page "/admin"
+
+@inject AppointmentApiService ApiService
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<PageTitle>Admin - Randevu Onayı</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+    <MudText Typo="Typo.h4" Class="mb-4">👨‍💼 Yönetici Paneli - Bekleyen Randevular</MudText>
+
+    @if (loading)
+    {
+        <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+    }
+    else if (appointments is null || !appointments.Any())
+    {
+        <MudAlert Severity="Severity.Info">
+            Onay bekleyen randevu bulunmamaktadır
+        </MudAlert>
+    }
+    else
+    {
+        <MudTable Items="@appointments" Hover="true" Striped="true" Elevation="2">
+            <HeaderContent>
+                <MudTh>ID</MudTh>
+                <MudTh>Başlık</MudTh>
+                <MudTh>Talep Eden</MudTh>
+                <MudTh>Şube</MudTh>
+                <MudTh>Tarih</MudTh>
+                <MudTh>Saat</MudTh>
+                <MudTh>İşlemler</MudTh>
+            </HeaderContent>
+
+            <RowTemplate>
+                <MudTd DataLabel="ID">@context.Id</MudTd>
+                <MudTd DataLabel="Başlık">@context.Title</MudTd>
+                <MudTd DataLabel="Talep Eden">@context.RequestedBy</MudTd>
+                <MudTd DataLabel="Şube">@context.BranchName</MudTd>
+                <MudTd DataLabel="Tarih">@context.RequestDate.ToString("dd.MM.yyyy")</MudTd>
+                <MudTd DataLabel="Saat">
+                    @context.StartTime.ToString(@"hh\:mm") - @context.EndTime.ToString(@"hh\:mm")
+                </MudTd>
+
+                <MudTd DataLabel="İşlemler">
+                    <MudButtonGroup Variant="Variant.Outlined" Size="Size.Small">
+                        <MudButton Color="Color.Success" OnClick="@(() => ApproveAppointment(context.Id))">
+                            Onayla
+                        </MudButton>
+
+                        <MudButton Color="Color.Error" OnClick="@(() => RejectAppointment(context.Id))">
+                            Reddet
+                        </MudButton>
+                    </MudButtonGroup>
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+
+        <MudPagination Class="mt-4"
+                       Count="@totalPages"
+                       SelectedChanged="OnPageChanged" />
+    }
+</MudContainer>
+
+@code {
+    private List<AppointmentListDto> appointments = new();
+
+    private bool loading = true;
+
+    private int currentPage = 1;
+    private int totalPages = 1;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadPendingAppointments();
+    }
+    private async Task ShowDetail(int appointmentId)
+    {
+        var parameters = new DialogParameters<AppointmentDetailDialog>
+        {
+            { x => x.AppointmentId, appointmentId }
+        };
+
+        var options = new DialogOptions 
+        { 
+            MaxWidth = MaxWidth.Medium, 
+            FullWidth = true 
+        };
+
+        await DialogService.ShowAsync<AppointmentDetailDialog>(
+            "Randevu Detayı", parameters, options);
+    }
+
+    private async Task LoadPendingAppointments()
+    {
+        loading = true;
+
+        try
+        {
+            var result = await ApiService.GetAppointmentsAsync(
+                AppointmentStatus.Pending,
+                null,
+                null,
+                null,
+                currentPage,
+                10);
+
+            if (result is not null)
+            {
+                appointments = result.Items ?? new List<AppointmentListDto>();
+                totalPages = result.TotalPages;
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Hata: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task OnPageChanged(int page)
+    {
+        currentPage = page;
+        await LoadPendingAppointments();
+    }
+
+    private async Task ApproveAppointment(int id)
+    {
+        var result = await DialogService.ShowMessageBox(
+            "Onay",
+            "Bu randevuyu onaylamak istediğinize emin misiniz?",
+            yesText: "Evet",
+            cancelText: "İptal");
+
+        if (result == true)
+        {
+            try
+            {
+                await ApiService.ApproveAppointmentAsync(id);
+                Snackbar.Add("Randevu onaylandı", Severity.Success);
+
+                await LoadPendingAppointments();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Hata: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task RejectAppointment(int id)
+{
+    var parameters = new DialogParameters
+    {
+        { nameof(RejectDialog.AppointmentId), id }
+    };
+
+    var dialog = await DialogService.ShowAsync<RejectDialog>("Randevu Reddet", parameters);
+
+    if (dialog is null)
+        return;
+
+    var result = await dialog.Result;
+
+    if (result is null || result.Canceled)
+        return;
+
+    await LoadPendingAppointments();
+}
+}

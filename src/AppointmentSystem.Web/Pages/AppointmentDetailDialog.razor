@@ -1,0 +1,178 @@
+@inject AppointmentApiService ApiService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <DialogContent>
+        @if (loading)
+        {
+            <div class="d-flex justify-center my-6">
+                <MudProgressCircular Indeterminate="true" />
+            </div>
+        }
+        else if (appointment is null)
+        {
+            <MudAlert Severity="Severity.Error" Variant="Variant.Filled">
+                Randevu detayı yüklenemedi.
+            </MudAlert>
+        }
+        else
+        {
+            <MudGrid Spacing="2">
+                <MudItem xs="12" class="d-flex align-center gap-2">
+                    <MudText Typo="Typo.h6">@appointment.Title</MudText>
+                    <MudChip T="string" Color="@GetStatusColor(appointment.Status)" Size="Size.Small">
+                    @GetStatusText(appointment.Status)
+                    </MudChip>
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudText Typo="Typo.subtitle2" Class="mb-1">Açıklama</MudText>
+                    <MudText>@appointment.Description</MudText>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudText Typo="Typo.subtitle2" Class="mb-1">Şube</MudText>
+                    <MudText>@appointment.BranchName</MudText>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudText Typo="Typo.subtitle2" Class="mb-1">Talep Eden</MudText>
+                    <MudText>@appointment.RequestedBy</MudText>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudText Typo="Typo.subtitle2" Class="mb-1">Randevu Tarihi</MudText>
+                    <MudText>@appointment.RequestDate.ToString("dd.MM.yyyy")</MudText>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudText Typo="Typo.subtitle2" Class="mb-1">Saat Aralığı</MudText>
+                    <MudText>
+                        @appointment.StartTime.ToString(@"hh\:mm") - @appointment.EndTime.ToString(@"hh\:mm")
+                    </MudText>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudText Typo="Typo.subtitle2" Class="mb-1">Oluşturulma</MudText>
+                    <MudText>@appointment.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</MudText>
+                </MudItem>
+
+                @if (appointment.UpdatedAt is not null)
+                {
+                    <MudItem xs="6">
+                        <MudText Typo="Typo.subtitle2" Class="mb-1">Son Güncelleme</MudText>
+                        <MudText>@appointment.UpdatedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</MudText>
+                    </MudItem>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(appointment.RejectionReason))
+                {
+                    <MudItem xs="12">
+                        <MudAlert Severity="Severity.Error" Variant="Variant.Outlined">
+                            <MudText Typo="Typo.subtitle2">Red Nedeni</MudText>
+                            <MudText>@appointment.RejectionReason</MudText>
+                        </MudAlert>
+                    </MudItem>
+                }
+
+                @if (appointment.History?.Any() == true)
+                {
+                    <MudItem xs="12">
+                        <MudDivider Class="my-4" />
+                        <MudText Typo="Typo.h6" Class="mb-2">📜 Değişiklik Geçmişi (Audit Trail)</MudText>
+
+                        <MudTimeline TimelineOrientation="TimelineOrientation.Vertical">
+                            @foreach (var history in appointment.History)
+                            {
+                                <MudTimelineItem Color="@GetHistoryColor(history.ToStatus)" Size="Size.Small">
+                                    <ItemOpposite>
+                                        <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                            @history.ChangedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                        </MudText>
+                                    </ItemOpposite>
+
+                                    <ItemContent>
+                                        <MudText Typo="Typo.body1">
+                                            <strong>@history.ChangedBy</strong>
+                                        </MudText>
+
+                                        <MudText Typo="Typo.body2">
+                                            @GetStatusText(history.FromStatus) → @GetStatusText(history.ToStatus)
+                                        </MudText>
+
+                                        @if (!string.IsNullOrWhiteSpace(history.Comment))
+                                        {
+                                            <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                                💬 @history.Comment
+                                            </MudText>
+                                        }
+                                    </ItemContent>
+                                </MudTimelineItem>
+                            }
+                        </MudTimeline>
+                    </MudItem>
+                }
+            </MudGrid>
+        }
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Close" Color="Color.Primary" Variant="Variant.Text">Kapat</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] 
+    private MudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter] 
+    public int AppointmentId { get; set; }
+
+    private AppointmentDetailDto? appointment;
+    private bool loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        loading = true;
+
+        try
+        {
+            appointment = await ApiService.GetAppointmentDetailAsync(AppointmentId);
+        }
+        catch (Exception ex)
+        {
+            appointment = null;
+            Snackbar.Add($"Hata: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void Close() => MudDialog.Close();
+
+    private static Color GetStatusColor(AppointmentStatus status) => status switch
+    {
+        AppointmentStatus.Pending => Color.Warning,
+        AppointmentStatus.Approved => Color.Success,
+        AppointmentStatus.Rejected => Color.Error,
+        _ => Color.Default
+    };
+
+    private static Color GetHistoryColor(AppointmentStatus status) => status switch
+    {
+        AppointmentStatus.Approved => Color.Success,
+        AppointmentStatus.Rejected => Color.Error,
+        AppointmentStatus.Pending => Color.Info,
+        _ => Color.Default
+    };
+
+    private static string GetStatusText(AppointmentStatus status) => status switch
+    {
+        AppointmentStatus.Pending => "Beklemede",
+        AppointmentStatus.Approved => "Onaylandı",
+        AppointmentStatus.Rejected => "Reddedildi",
+        _ => "Taslak"
+    };
+}

@@ -1,0 +1,11 @@
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\bin\Debug\net8.0\AppointmentSystem.Domain.deps.json
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\bin\Debug\net8.0\AppointmentSystem.Domain.dll
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\bin\Debug\net8.0\AppointmentSystem.Domain.pdb
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\obj\Debug\net8.0\AppointmentSystem.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\obj\Debug\net8.0\AppointmentSystem.Domain.AssemblyInfoInputs.cache
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\obj\Debug\net8.0\AppointmentSystem.Domain.AssemblyInfo.cs
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\obj\Debug\net8.0\AppointmentSystem.Domain.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\obj\Debug\net8.0\AppointmentSystem.Domain.dll
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\obj\Debug\net8.0\refint\AppointmentSystem.Domain.dll
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\obj\Debug\net8.0\AppointmentSystem.Domain.pdb
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Domain\obj\Debug\net8.0\ref\AppointmentSystem.Domain.dll

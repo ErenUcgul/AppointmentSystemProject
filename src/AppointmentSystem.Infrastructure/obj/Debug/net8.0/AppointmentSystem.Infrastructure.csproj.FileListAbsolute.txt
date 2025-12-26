@@ -1,0 +1,17 @@
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\bin\Debug\net8.0\AppointmentSystem.Infrastructure.deps.json
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\bin\Debug\net8.0\AppointmentSystem.Infrastructure.runtimeconfig.json
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\bin\Debug\net8.0\AppointmentSystem.Infrastructure.dll
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\bin\Debug\net8.0\AppointmentSystem.Infrastructure.pdb
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\bin\Debug\net8.0\AppointmentSystem.Domain.dll
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\bin\Debug\net8.0\AppointmentSystem.Domain.pdb
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\AppointmentSystem.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\AppointmentSystem.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\AppointmentSystem.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\AppointmentSystem.Infrastructure.AssemblyInfo.cs
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\AppointmentSystem.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\Appointm.B9C51947.Up2Date
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\AppointmentSystem.Infrastructure.dll
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\refint\AppointmentSystem.Infrastructure.dll
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\AppointmentSystem.Infrastructure.pdb
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\AppointmentSystem.Infrastructure.genruntimeconfig.cache
+C:\Users\ASUS\AppointmentSystem\src\AppointmentSystem.Infrastructure\obj\Debug\net8.0\ref\AppointmentSystem.Infrastructure.dll

@@ -1,0 +1,193 @@
+@page "/add-appointment"
+@inject AppointmentApiService ApiService
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+
+<PageTitle>Yeni Randevu</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
+    <MudText Typo="Typo.h4" Class="mb-4">➕ Yeni Randevu Talebi</MudText>
+
+    <MudPaper Class="pa-4" Elevation="2">
+        <EditForm Model="@model" OnValidSubmit="HandleSubmit">
+            <MudGrid>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="model.Title"
+                                  Label="Başlık *"
+                                  Required="true"
+                                  Variant="Variant.Outlined" />
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudSelect T="int"
+                               @bind-Value="model.BranchId"
+                               Label="Şube Seçin *"
+                               Required="true"
+                               Variant="Variant.Outlined">
+
+                        @if (branches is null || !branches.Any())
+                        {
+                            <MudSelectItem T="int" Value="0" Disabled="true">
+                                Şube Seçiniz...
+                            </MudSelectItem>
+                        }
+                        else
+                        {
+                            @foreach (var branch in branches)
+                            {
+                                <MudSelectItem T="int" Value="@branch.Id">
+                                    @branch.Name - @branch.Location
+                                </MudSelectItem>
+                            }
+                        }
+
+                    </MudSelect>
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="model.Description"
+                                  Label="Açıklama"
+                                  Lines="3"
+                                  Variant="Variant.Outlined" />
+                </MudItem>
+
+                <MudItem xs="12" sm="4">
+                    <MudDatePicker @bind-Date="requestDate"
+                                   Label="Randevu Tarihi *"
+                                   MinDate="DateTime.Today"
+                                   Required="true"
+                                   Variant="Variant.Outlined" />
+                </MudItem>
+
+                <MudItem xs="12" sm="4">
+                    <MudTimePicker @bind-Time="startTime"
+                                   Label="Başlangıç Saati *"
+                                   Required="true"
+                                   Variant="Variant.Outlined" />
+                </MudItem>
+
+                <MudItem xs="12" sm="4">
+                    <MudTimePicker @bind-Time="endTime"
+                                   Label="Bitiş Saati *"
+                                   Required="true"
+                                   Variant="Variant.Outlined" />
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudButton ButtonType="ButtonType.Submit"
+                               Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               FullWidth="true"
+                               Disabled="@loading">
+                        @(loading ? "Kaydediliyor..." : "Randevu Talebi Gönder")
+                    </MudButton>
+                </MudItem>
+
+            </MudGrid>
+        </EditForm>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private sealed class CreateAppointmentFormModel
+    {
+        public string? Title { get; set; }
+        public string? Description { get; set; }
+        public int BranchId { get; set; }
+    }
+
+    private CreateAppointmentFormModel model = new() { BranchId = 0 };
+
+    private List<BranchDto> branches = new();
+
+    private DateTime? requestDate = DateTime.Today;
+    private TimeSpan? startTime = new TimeSpan(10, 0, 0);
+    private TimeSpan? endTime = new TimeSpan(11, 0, 0);
+
+    private bool loading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await ApiService.GetBranchesAsync();
+        if (result is not null)
+            branches = result;
+    }
+
+    private async Task HandleSubmit()
+{
+    if (!requestDate.HasValue || !startTime.HasValue || !endTime.HasValue)
+    {
+        Snackbar.Add("Lütfen tüm alanları doldurun", Severity.Warning);
+        return;
+    }
+
+    if (string.IsNullOrWhiteSpace(model.Title))
+    {
+        Snackbar.Add("Başlık zorunludur", Severity.Warning);
+        return;
+    }
+
+    if (endTime.Value <= startTime.Value)
+    {
+        Snackbar.Add("Bitiş saati, başlangıç saatinden sonra olmalı", Severity.Warning);
+        return;
+    }
+
+    if (requestDate.Value.Date < DateTime.Today)
+    {
+        Snackbar.Add("Talep tarihi bugünden önce olamaz", Severity.Warning);
+        return;
+    }
+
+    
+    if (requestDate.Value.Date == DateTime.Today)
+    {
+        var now = DateTime.Now.TimeOfDay;
+
+        if (startTime.Value < now)
+        {
+            Snackbar.Add(
+                "Bugün için başlangıç saati, mevcut saatten önce olamaz.",
+                Severity.Warning
+            );
+            return;
+        }
+    }
+
+    if (model.BranchId == 0)
+    {
+        Snackbar.Add("Lütfen bir şube seçin", Severity.Warning);
+        return;
+    }
+
+    loading = true;
+
+    try
+    {
+        var dto = new CreateAppointmentDto
+        {
+            Title = model.Title.Trim(),
+            Description = model.Description?.Trim() ?? string.Empty,
+            BranchId = model.BranchId,
+            RequestDate = requestDate.Value,
+            StartTime = startTime.Value,
+            EndTime = endTime.Value
+        };
+
+        await ApiService.CreateAppointmentAsync(dto);
+
+        Snackbar.Add("Randevu talebi başarıyla oluşturuldu!", Severity.Success);
+        Navigation.NavigateTo("/appointments");
+    }
+    catch (Exception ex)
+    {
+        Snackbar.Add($"Hata: {ex.Message}", Severity.Error);
+    }
+    finally
+    {
+        loading = false;
+    }
+}
+
+}

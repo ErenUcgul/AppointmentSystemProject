@@ -1,0 +1,59 @@
+@inject AppointmentApiService ApiService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <DialogContent>
+        <MudText Class="mb-4">Randevuyu reddetme nedeninizi belirtin:</MudText>
+
+        <MudTextField @bind-Value="rejectionReason"
+                      Label="Red Nedeni *"
+                      Lines="3"
+                      Required="true"
+                      Variant="Variant.Outlined"
+                      HelperText="Bu alan zorunludur" />
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Cancel">İptal</MudButton>
+
+        <MudButton Color="Color.Error"
+                   Variant="Variant.Filled"
+                   OnClick="Submit"
+                   Disabled="@string.IsNullOrWhiteSpace(rejectionReason)">
+            Reddet
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private MudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public int AppointmentId { get; set; }
+
+    private string rejectionReason = string.Empty;
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(rejectionReason))
+        {
+            Snackbar.Add("Red nedeni zorunludur", Severity.Warning);
+            return;
+        }
+
+        try
+        {
+            await ApiService.RejectAppointmentAsync(AppointmentId, rejectionReason);
+
+            Snackbar.Add("Randevu reddedildi", Severity.Success);
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Hata: {ex.Message}", Severity.Error);
+        }
+    }
+}
