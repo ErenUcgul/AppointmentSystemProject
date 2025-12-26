@@ -121,12 +121,12 @@ bashdotnet tool install --global dotnet-ef
 Terminal 1 - API:
 bashcd src/AppointmentSystem.Api
 dotnet run
-API çalışacak: http://localhost:5000
-Swagger UI: http://localhost:5000/swagger
+API çalışacak: http://localhost:5035
+Swagger UI: http://localhost:5035/swagger/index.html
 Terminal 2 - Web (Yeni terminal):
 bashcd src/AppointmentSystem.Web
 dotnet run
-Web çalışacak: http://localhost:5001
+Web çalışacak: (http://localhost:5274/)
 Veya VS Code Debug ile:
 
 F5 tuşuna basın
@@ -143,8 +143,8 @@ Admin panelinde yapılan işlemler admin kullanıcısı adına kaydedilir
 
 Production için: JWT Authentication veya ASP.NET Core Identity eklenmeli.
 
-🌱 Seed Verisi Oluşturma
-Otomatik Seed (Migration ile)
+ Seed Verisi Oluşturma
+Otomatik Seed 
 Proje ilk çalıştırıldığında otomatik olarak şu veriler oluşturulur:
 Şubeler (5 adet)
 
@@ -189,39 +189,71 @@ API Dokümantasyonu: http://localhost:5000/swagger
 Web arayüzünde "Yeni Randevu" butonuna tıklayın
 Formu doldurun (şube, tarih, saat)
 "Randevu Talebi Gönder" butonuna basın
-✅ Başarı mesajı görmeli ve "Randevularım" sayfasına yönlendirilmelisiniz
+ Başarı mesajı görmeli ve "Randevularım" sayfasına yönlendirilmelisiniz
 
 2. Filtreleme Testi
 
 "Randevularım" sayfasına gidin
 Durum filtresinden "Beklemede" seçin
 "Filtrele" butonuna basın
-✅ Sadece beklemedeki randevuları görmelisiniz
+ Sadece beklemedeki randevuları görmelisiniz
 
 3. Admin Onay Testi
 
 "Yönetici Paneli"ne gidin
 Bekleyen bir randevunun "Onayla" butonuna tıklayın
 Onay dialogunda "Evet" deyin
-✅ Randevu listeden kalkmalı, "Randevularım"da "Onaylandı" olarak görünmeli
+ Randevu listeden kalkmalı, "Randevularım"da "Onaylandı" olarak görünmeli
 
 4. Admin Red Testi
 
 "Yönetici Paneli"nde "Reddet" butonuna tıklayın
 Red nedeni yazın (zorunlu)
 "Reddet" butonuna basın
-✅ Randevu reddedilmeli, detayda red nedeni görünmeli
+ Randevu reddedilmeli, detayda red nedeni görünmeli
 
 5. Detay Modal Testi
 
 Herhangi bir randevunun "Detay" butonuna tıklayın
-✅ Modal açılmalı, tüm bilgiler görünmeli
-✅ Onaylanmış/Reddedilmiş randevularda audit trail görünmeli
+ Modal açılmalı, tüm bilgiler görünmeli
+ Onaylanmış/Reddedilmiş randevularda audit trail görünmeli
 
 6. Validation Testi
 
 Yeni randevu formunda:
 
-Bitiş saatini başlangıçtan önce seçin → ✅ Hata mesajı
-Geçmiş tarih seçin → ✅ Hata mesajı
-Şube seçmeyin → ✅ Hata mesajı
+Bitiş saatini başlangıçtan önce seçin →  Hata mesajı
+Geçmiş tarih seçin →  Hata mesajı
+Şube seçmeyin → Hata mesajı
+
+ Bonus Özellikler (Eklenenler)
+
+ FluentValidation: Form ve iş mantığı validasyonu
+ Global Hata Yönetimi: Try-catch blokları ve kullanıcı dostu mesajlar
+ Audit Trail: Tüm durum değişiklikleri kayıt altında
+ Detay Modal: Randevu detaylarını popup ile görüntüleme
+ MudBlazor UI: Modern ve responsive tasarım
+ Toast Bildirimleri: Başarı/hata mesajları
+ Sayfalama: Performanslı liste görüntüleme
+ Filtreleme ve Arama: Kullanıcı dostu veri keşfi
+
+Ekran Görüntüleri
+1. Ana Sayfa
+ <img width="1915" height="921" alt="image" src="https://github.com/user-attachments/assets/3d9662c6-a35a-4417-86d9-2a495eccc72b" />
+
+ 2. Randevu Listesi
+Filtreleme, arama ve sayfalama özellikleri
+
+<img width="1899" height="927" alt="image" src="https://github.com/user-attachments/assets/8b5c5f6d-1279-47a8-9221-53d01739ed38" />
+
+3. Yönetici Paneli
+Bekleyen randevuların onay/red ekranı
+
+<img width="1889" height="923" alt="image" src="https://github.com/user-attachments/assets/190da82f-8e4f-4030-8fec-5e9639cd9984" />
+
+5. Detay Modal
+Randevu detayları ve audit trail (değişiklik geçmişi)
+
+<img width="1901" height="913" alt="image" src="https://github.com/user-attachments/assets/e194deae-236d-4f63-88ca-f5f45c7d23a7" />
+
+
